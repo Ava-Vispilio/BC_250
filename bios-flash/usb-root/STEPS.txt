@@ -1,0 +1,27 @@
+BC-250 Phase 1 — modded P3.00 chipset-menu flash
+Do this with the NVMe unplugged. Do not power off during the flash.
+
+1. Boot the stick. Spam Del if needed and pick the USB.
+2. At Shell> type:
+     map -r
+     blk0:
+   If blk0: is not listed, use the fsN: entry that shows this stick (often fs0:).
+3. Back up the stock BIOS BEFORE flashing:
+     AfuEfix64.efi STOCK-P300-BACKUP.ROM /O
+     AfuEfix64.efi STOCK-P300-BACKUP.ROM /D
+4. Flash:
+     Flash.nsh
+   Wait. It reboots itself. Then power off and pull this stick.
+5. CMOS clear: PSU unplugged, CR2032 out for 60 seconds, press the power button 5 times, battery back in, boot.
+6. Spam Del. Confirm the clock is wrong (clear worked), then set:
+     Chipset > GFX: Integrated Graphics = Forces
+                    UMA Mode = UMA_SPECIFIED
+                    UMA Frame Buffer Size = 512M
+     Advanced > CPU: IOMMU = Disabled
+     Boot: Boot Mode = UEFI
+     F10 save.
+
+Robin5.00 on this stick is modded P3.00 (chipset menu), not P5.00.
+BC250_3.00.ROM is stock P3.00. Flash.nsh will not touch it.
+To roll back later, from this shell:
+     AfuEfix64.efi BC250_3.00.ROM /p /b /n /k /x /rlc:e

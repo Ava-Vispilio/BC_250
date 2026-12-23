@@ -1,0 +1,22 @@
+.DS_Store
+**/.DS_Store
+
+# GitHub rejects files over 100 MB. The CachyOS ISO is about 3 GB.
+*.iso
+
+# Print files from other people.
+Big_Prints/
+Small_Prints/
+
+# BIOS images, including the modded chipset-menu ROM and the personal dump.
+*.ROM
+Robin5.00
+STOCK-P300-BACKUP.ROM
+
+# Vendor flash package and extracted EFI tools.
+4U12G-BIOS-Update.zip
+*.efi
+bios-flash/zip-extract/
+bios-flash/usb-verify/
+bios-flash/usb-root/EFI/
+bios-flash/usb-root/Flash.nsh
